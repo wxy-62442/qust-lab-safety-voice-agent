@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="青岛科技大学实验室安全语音智能体：语音问答、自动意图识别、分层知识检索、联网资料补充、应急处置与安全测评。">
+  <title>青岛科技大学 · 实验室安全语音智能体</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.8 6v5.1c0 4.4 3 8.4 7.2 9.9 4.2-1.5 7.2-5.5 7.2-9.9V6L12 3Z"/><path d="m8.8 12 2.1 2.1 4.5-4.6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9v11h13V9M9.5 20v-6h5v6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.3 4.2L17.5 8.5l-4.2 1.3L12 14l-1.3-4.2-4.2-1.3 4.2-1.3L12 3Z"/><path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/><path d="m5.5 14 .7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22V5.5Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-siren" viewBox="0 0 24 24"><path d="M6 17v-4a6 6 0 0 1 12 0v4"/><path d="M4 20h16M4 17h16M12 2v2M3.5 6.5l1.5 1M20.5 6.5 19 7.5"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="m7.5 8 1.2 1.2L11 7M7.5 14l1.2 1.2L11 13M14 8h3M14 14h3"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.5 18-3.2-7.3L3 10.5 21 3Z"/><path d="m10.3 13.7 4-4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.3 8.2A2.2 2.2 0 0 0 6.6 21h10.8a2.2 2.2 0 0 0 1.9-3.8L14 9V3"/><path d="M7.8 15h8.4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-spill" viewBox="0 0 24 24"><path d="M12 2.8S5.5 9.6 5.5 14.4a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.8 12 2.8Z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 22c4.4 0 7-2.8 7-6.6 0-3.3-2.3-5.6-4.2-7.7C13.2 5.9 12 3.8 12 2c0 0-1.2 2-1.2 4.6 0 2.2 1.7 3 1.7 3s-2.8-.4-4.3-3.1C6.8 9.3 5 11.5 5 15.4 5 19.2 7.6 22 12 22Z"/><path d="M12 22c1.8 0 3-1.4 3-3.2 0-1.5-.8-2.7-1.8-3.9-.8-1-1.2-2-1.2-2s-2 2.4-2 4.2c0 2.4 1.2 4.9 2 4.9Z"/></symbol>
+    <symbol id="i-gas" viewBox="0 0 24 24"><path d="M3 8h11a4 4 0 0 1 0 8H9a3 3 0 0 1 0-6h6"/><path d="M16 4h4M18 2v4M18 16v4M16 18h4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13.5 2-8 12h6l-1 8 8-12h-6l1-8Z"/></symbol>
+    <symbol id="i-waste" viewBox="0 0 24 24"><path d="M7 7h10l-1 14H8L7 7Z"/><path d="M5 7h14M9 7V4h6v3M3.5 11a5 5 0 0 0 1.2 7.1M20.5 11a5 5 0 0 1-1.2 7.1"/><path d="m8 15 1.5-3 2 3H8Z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2 2.8 17.1a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9A7 7 0 0 1 18.7 7M17.9 15A7 7 0 0 1 5.3 17"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.5 2.5 0 0 1 4.8 1c0 2-2.5 2-2.5 4M12 17.5h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h4a3 3 0 0 0 3-3v-3a3 3 0 0 1 3-3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.7L16.5 9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.2 3.5 9.5 8 7 10a15 15 0 0 0 7 7l2-2.5 4.5 2.3-.9 3.2c-.3 1-1.2 1.6-2.2 1.5C9.3 20.5 3.5 14.7 2.5 6.6c-.1-1 .5-1.9 1.5-2.2l3.2-.9Z"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.8 5.6 3.8 9s-1.4 6.5-3.8 9c-2.4-2.5-3.8-5.6-3.8-9s1.4-6.5 3.8-9Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M4 9a12 12 0 0 1 16 0M7 12.5a7.5 7.5 0 0 1 10 0M10 16a3 3 0 0 1 4 0M12 20h.01"/></symbol>
+  </svg>
+
+  <div class="sidebar-overlay" data-close-sidebar></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-mark"><svg class="icon"><use href="#i-shield"></use></svg></div>
+        <div class="brand-copy">
+          <strong>实验室安全智能体</strong>
+          <span>QUST LAB SAFETY</span>
+        </div>
+      </div>
+      <div class="side-label">知识中枢</div>
+      <nav class="nav">
+        <button class="nav-item" type="button" data-view="dashboard">
+          <svg class="icon"><use href="#i-home"></use></svg><span>安全概览</span>
+        </button>
+        <button class="nav-item active" type="button" data-view="voice">
+          <svg class="icon"><use href="#i-mic"></use></svg><span>语音智能体</span><b class="nav-badge">NEW</b>
+        </button>
+        <button class="nav-item" type="button" data-view="assistant">
+          <svg class="icon"><use href="#i-sparkles"></use></svg><span>智能问答</span><b class="nav-badge">AI</b>
+        </button>
+        <button class="nav-item" type="button" data-view="knowledge">
+          <svg class="icon"><use href="#i-book"></use></svg><span>知识库</span>
+        </button>
+        <button class="nav-item" type="button" data-view="risk">
+          <svg class="icon"><use href="#i-layers"></use></svg><span>风险分级</span>
+        </button>
+        <button class="nav-item" type="button" data-view="emergency">
+          <svg class="icon"><use href="#i-siren"></use></svg><span>应急速查</span>
+        </button>
+        <button class="nav-item" type="button" data-view="quiz">
+          <svg class="icon"><use href="#i-quiz"></use></svg><span>安全测评</span>
+        </button>
+        <button class="nav-item" type="button" data-view="sources">
+          <svg class="icon"><use href="#i-database"></use></svg><span>资料来源</span>
+        </button>
+      </nav>
+      <div class="side-spacer"></div>
+      <div class="side-help">
+        <div class="side-help-top"><span class="pulse"></span>国资处公开电话</div>
+        <strong>0532-84022829</strong>
+        <p>实验室安全技术科 · 工作日联系</p>
+      </div>
+      <div class="side-footer">
+        <span>知识库版本 2026.12</span>
+        <span>离线可用</span>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" type="button" id="menuToggle" aria-label="打开导航">
+            <svg class="icon"><use href="#i-menu"></use></svg>
+          </button>
+          <div class="crumb">
+            <span>青岛科技大学</span>
+            <span class="chevron">/</span>
+            <b id="currentCrumb">语音智能体</b>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="topbar-chip"><span class="dot"></span>本地知识库已就绪</span>
+          <span class="topbar-chip date-chip"><svg class="icon"><use href="#i-calendar"></use></svg>2026 年 12 月</span>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="view active" id="view-voice">
+          <div class="page-header voice-page-header">
+            <div>
+              <div class="eyebrow">Voice Safety Agent</div>
+              <h1 class="page-title">实验室安全语音智能体</h1>
+              <p class="page-subtitle">说出你的实验安全问题，系统自动识别意图、匹配制度与处置步骤；涉及化学品时联网核验 PubChem，资料不足时会生成官方检索路径和知识缺口记录。</p>
+            </div>
+            <div class="voice-header-status">
+              <span class="live-dot"></span>
+              <span id="voiceHeaderStatus">语音模块准备中</span>
+            </div>
+          </div>
+
+          <div class="voice-layout">
+            <div class="voice-main">
+              <div class="voice-stage">
+                <div class="voice-stage-grid"></div>
+                <div class="voice-orb-wrap">
+                  <div class="voice-orbit orbit-1"></div>
+                  <div class="voice-orbit orbit-2"></div>
+                  <button class="voice-orb" id="voiceOrb" type="button" aria-label="开始语音提问">
+                    <span class="voice-orb-ring"></span>
+                    <svg class="icon"><use href="#i-mic"></use></svg>
+                  </button>
+                </div>
+                <div class="voice-copy">
+                  <div class="voice-kicker"><span id="voiceStatusDot"></span><b id="voiceStatusLabel">点击麦克风开始</b></div>
+                  <h2 id="voicePromptTitle">你可以直接问：化学品溅到眼睛怎么办？</h2>
+                  <p id="voiceLiveText">支持普通话语音识别；首次使用请允许浏览器访问麦克风。</p>
+                  <div class="voice-controls">
+                    <button class="voice-control active" id="autoSpeakToggle" type="button">
+                      <svg class="icon"><use href="#i-volume"></use></svg>
+                      <span>语音播报：开</span>
+                    </button>
+                    <button class="voice-control" id="stopSpeakBtn" type="button">
+                      <svg class="icon"><use href="#i-stop"></use></svg>
+                      <span>停止朗读</span>
+                    </button>
+                    <span class="voice-lang">识别语言：普通话 · zh-CN</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="voice-question-panel">
+                <div class="voice-question-label">
+                  <svg class="icon"><use href="#i-sparkles"></use></svg>
+                  <span>也可以输入问题，按回车发送</span>
+                </div>
+                <form class="voice-input-row" id="voiceForm">
+                  <input id="voiceInput" type="text" placeholder="例如：误服化学品可以催吐吗？" autocomplete="off">
+                  <button class="btn btn-primary" type="submit">发送 <svg class="icon"><use href="#i-send"></use></svg></button>
+                </form>
+                <div class="voice-suggestions" id="voiceSuggestions"></div>
+              </div>
+
+              <div class="voice-transcript-panel">
+                <div class="voice-transcript-head">
+                  <div>
+                    <h3>对话记录</h3>
+                    <p>回答会区分校内制度、通用处置和联网核验结果</p>
+                  </div>
+                  <button class="text-link" type="button" id="clearVoiceChat">清空对话</button>
+                </div>
+                <div class="voice-chat" id="voiceChatMessages" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <aside class="voice-aside">
+              <div class="intent-card">
+                <div class="intent-card-head">
+                  <div>
+                    <span class="aside-overline">AUTO ROUTING</span>
+                    <h3>自动意图识别</h3>
+                  </div>
+                  <span class="intent-confidence" id="intentConfidence">等待提问</span>
+                </div>
+                <div id="intentResult">
+                  <div class="intent-empty">
+                    <div class="intent-radar"><svg class="icon"><use href="#i-target"></use></svg></div>
+                    <p>智能体会自动区分应急处置、危化品、危废、准入、风险分级、设备、生物安全和日常规范。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="research-card" id="researchCard">
+                <div class="research-card-head">
+                  <div class="research-icon"><svg class="icon"><use href="#i-globe"></use></svg></div>
+                  <div>
+                    <span class="aside-overline">LIVE KNOWLEDGE</span>
+                    <h3>联网资料补充</h3>
+                  </div>
+                </div>
+                <div id="researchResult">
+                  <p class="research-empty">识别到化学品名称后，会自动查询 PubChem 获取分子信息与 GHS 危害提示；资料不足时生成校内和权威机构检索路径。</p>
+                </div>
+              </div>
+
+              <div class="gap-card">
+                <div class="gap-card-head">
+                  <div>
+                    <h3>知识缺口</h3>
+                    <p>低置信度问题自动记录，便于后续补充</p>
+                  </div>
+                  <button class="gap-count" type="button" id="viewGapsBtn"><b id="gapCount">0</b> 条</button>
+                </div>
+                <div id="gapList" class="gap-list"></div>
+              </div>
+
+              <div class="voice-capabilities">
+                <h3>当前能力</h3>
+                <div class="capability-item"><span>01</span><p><b>语音识别</b>普通话提问并自动送入智能体</p></div>
+                <div class="capability-item"><span>02</span><p><b>意图路由</b>自动判断安全知识类别与紧急程度</p></div>
+                <div class="capability-item"><span>03</span><p><b>分层回答</b>校内制度、通用处置、联网数据分别标注</p></div>
+                <div class="capability-item"><span>04</span><p><b>主动补全</b>发现资料缺口时给出权威检索入口</p></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-dashboard">
+          <div class="hero">
+            <div class="hero-content">
+              <div class="hero-kicker"><span class="dot"></span>QUST LAB SAFETY INTELLIGENCE</div>
+              <h2>做实验前，<br><em>先问安全。</em></h2>
+              <p class="hero-copy">面向青岛科技大学师生的实验室安全知识中枢。查制度、问操作、懂风险、会应急，让每一次实验都有依据。</p>
+              <form class="ask-bar" id="heroAskForm">
+                <svg class="icon"><use href="#i-sparkles"></use></svg>
+                <input id="heroAskInput" type="text" placeholder="问点什么，例如：化学品溅到眼睛怎么办？" autocomplete="off">
+                <button type="submit">问安全助手</button>
+              </form>
+              <div class="hero-hints">
+                <span>试试：</span>
+                <button type="button" data-question="废液桶最多能装多少？">废液容量</button>
+                <button type="button" data-question="气瓶用完要关总阀吗？">气瓶关阀</button>
+                <button type="button" data-question="新生怎样获得实验室准入资格？">准入资格</button>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="safety-radar">
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <div class="radar-sweep"></div>
+                <div class="radar-core"><svg class="icon"><use href="#i-shield"></use></svg></div>
+                <span class="radar-point p1">危化品</span>
+                <span class="radar-point p2">风险分级</span>
+                <span class="radar-point p3">应急处置</span>
+                <span class="radar-point p4">准入考试</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon"><svg class="icon"><use href="#i-file"></use></svg></div>
+              <div><strong>46</strong><span>份分层权威资料</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange"><svg class="icon"><use href="#i-book"></use></svg></div>
+              <div><strong id="knowledgeStat">48</strong><span>条结构化安全知识</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue"><svg class="icon"><use href="#i-quiz"></use></svg></div>
+              <div><strong>30</strong><span>道安全测试题</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red"><svg class="icon"><use href="#i-siren"></use></svg></div>
+              <div><strong>6</strong><span>类高频应急场景</span></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>最常问的安全问题</h3>
+                  <p>点击卡片查看依据与完整操作要点</p>
+                </div>
+                <button class="text-link" type="button" data-view-target="knowledge">查看全部 <span>→</span></button>
+              </div>
+              <div class="faq-grid" id="featuredFaqs"></div>
+              <div class="panel-head" style="padding-top: 2px;">
+                <div>
+                  <h3>按主题探索</h3>
+                  <p>从风险类型快速进入知识空间</p>
+                </div>
+              </div>
+              <div class="topic-strip" id="topicStrip"></div>
+            </div>
+
+            <div class="side-stack">
+              <div class="panel checklist-card">
+                <div class="checklist-top">
+                  <div>
+                    <h3 class="card-title">今日实验安全检查</h3>
+                    <p class="page-subtitle" style="margin-top: 3px; font-size: 9px;">离室前逐项确认</p>
+                  </div>
+                  <div class="checklist-progress" id="checkProgress"><span id="checkProgressText">0/6</span></div>
+                </div>
+                <div class="checklist-items" id="checklistItems"></div>
+              </div>
+
+              <div class="emergency-mini">
+                <div class="emergency-mini-head"><svg class="icon"><use href="#i-siren"></use></svg>紧急时刻</div>
+                <h3>先避险，再报告</h3>
+                <p>火灾、爆炸、人员伤害或无法控制的泄漏，请立即撤离并报警。</p>
+                <div class="emergency-numbers">
+                  <a class="emergency-number" href="tel:119" style="color:#fff;text-decoration:none"><b>119</b><span>火警</span></a>
+                  <a class="emergency-number" href="tel:120" style="color:#fff;text-decoration:none"><b>120</b><span>急救</span></a>
+                </div>
+              </div>
+
+              <div class="notice-card">
+                <div class="notice-label"><svg class="icon"><use href="#i-alert"></use></svg>口径提醒</div>
+                <h4>废液容量表述存在差异</h4>
+                <p>2026 专项指导为不超 75%，分级办法概括为 2/3。实际执行应按当年通知及更严格标准。</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-assistant">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Knowledge Agent</div>
+              <h1 class="page-title">实验室安全智能问答</h1>
+              <p class="page-subtitle">基于已收录制度与校内资料进行检索回答，自动给出依据编号；遇到紧急场景会优先提示避险措施。</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-ghost" type="button" id="clearChat">
+                <svg class="icon"><use href="#i-refresh"></use></svg>清空对话
+              </button>
+            </div>
+          </div>
+          <div class="assistant-layout">
+            <div class="chat-panel">
+              <div class="chat-head">
+                <div class="agent-profile">
+                  <div class="agent-avatar"><svg class="icon"><use href="#i-shield"></use></svg></div>
+                  <div>
+                    <strong>青科安全助手</strong>
+                    <span>本地知识库驱动 · 回答附资料来源</span>
+                  </div>
+                </div>
+                <div class="chat-actions">
+                  <button class="icon-btn" type="button" id="chatHelp" aria-label="帮助"><svg class="icon"><use href="#i-help"></use></svg></button>
+                </div>
+              </div>
+              <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+              <div class="chat-composer">
+                <div class="suggestion-row" id="assistantSuggestions"></div>
+                <form class="composer-box" id="chatForm">
+                  <textarea id="chatInput" rows="1" placeholder="输入实验室安全相关问题，例如：洗眼器怎么检查？" aria-label="输入问题"></textarea>
+                  <button class="send-btn" type="submit" aria-label="发送问题"><svg class="icon"><use href="#i-send"></use></svg></button>
+                </form>
+                <div class="composer-tip">智能体仅用于学习参考，具体操作须服从本实验室规程和现场负责人指导</div>
+              </div>
+            </div>
+            <aside class="assistant-aside">
+              <div class="assistant-card dark">
+                <h3><svg class="icon"><use href="#i-database"></use></svg>知识库状态</h3>
+                <p>已连接校内制度、检查表、危废指南和应急案例。</p>
+                <div class="assistant-meta">
+                  <div><b>46</b><span>分层资料</span></div>
+                  <div><b>67</b><span>知识条目</span></div>
+                  <div><b>30</b><span>测试题目</span></div>
+                  <div><b>100%</b><span>离线可用</span></div>
+                </div>
+              </div>
+              <div class="assistant-card">
+                <h3><svg class="icon"><use href="#i-siren"></use></svg>紧急场景直达</h3>
+                <p>点击后直接获取处置步骤。</p>
+                <div class="scenario-mini-list">
+                  <button class="scenario-mini" type="button" data-question="化学品溅入眼睛怎么办？"><span></span>眼睛被化学品溅到</button>
+                  <button class="scenario-mini" type="button" data-question="少量化学品泄漏怎么处置？"><span></span>化学品泄漏</button>
+                  <button class="scenario-mini" type="button" data-question="实验室着火先灭火还是撤离？"><span></span>实验室火灾</button>
+                  <button class="scenario-mini" type="button" data-question="闻到燃气报警怎么办？"><span></span>气体泄漏报警</button>
+                </div>
+              </div>
+              <div class="assistant-card">
+                <h3><svg class="icon"><use href="#i-help"></use></svg>可以这样问</h3>
+                <p>“考试多少分合格？”<br>“废液桶能装多满？”<br>“一级实验室多久检查一次？”<br>“重大隐患还能实验吗？”</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-knowledge">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Knowledge Base</div>
+              <h1 class="page-title">实验室安全知识库</h1>
+              <p class="page-subtitle">覆盖准入、分级、危化品、危废、气瓶、应急与日常规范。每条内容均可追溯至校内文件。</p>
+            </div>
+          </div>
+          <div class="knowledge-toolbar">
+            <label class="search-box">
+              <svg class="icon"><use href="#i-search"></use></svg>
+              <input id="knowledgeSearch" type="search" placeholder="搜索关键词：洗眼器、废液、准入、气瓶、检查频次……">
+            </label>
+            <span class="result-count" id="knowledgeCount"></span>
+          </div>
+          <div class="filter-row" id="filterRow"></div>
+          <div class="knowledge-grid" id="knowledgeGrid"></div>
+        </section>
+
+        <section class="view" id="view-risk">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Risk Level Guide</div>
+              <h1 class="page-title">风险分级要求速查</h1>
+              <p class="page-subtitle">选择实验室类别与风险等级，快速查看准入学时、年度演练和检查频次。</p>
+            </div>
+          </div>
+          <div class="risk-layout">
+            <div class="risk-form">
+              <h2>设置实验室信息</h2>
+              <p>用于学习速查，不替代学校正式分级分类认定。</p>
+              <div class="field">
+                <label for="labCategory">实验室类别</label>
+                <div class="select-wrap">
+                  <select id="labCategory">
+                    <option value="化学类">化学类</option>
+                    <option value="生物类">生物类</option>
+                    <option value="辐射类">辐射类</option>
+                    <option value="机电类">机电类</option>
+                    <option value="其他类">其他类</option>
+                  </select>
+                  <svg class="icon"><use href="#i-chevron-down"></use></svg>
+                </div>
+              </div>
+              <div class="field">
+                <label>安全风险等级</label>
+                <div class="level-selector" id="levelSelector">
+                  <button class="level-option active" type="button" data-level="1" style="--level-color:#bd3e37"><b>一级</b><span>重大风险 · 红</span></button>
+                  <button class="level-option" type="button" data-level="2" style="--level-color:#d97832"><b>二级</b><span>高风险 · 橙</span></button>
+                  <button class="level-option" type="button" data-level="3" style="--level-color:#d1a038"><b>三级</b><span>中风险 · 黄</span></button>
+                  <button class="level-option" type="button" data-level="4" style="--level-color:#3a7895"><b>四级</b><span>低风险 · 蓝</span></button>
+                </div>
+              </div>
+              <div class="risk-disclaimer">
+                <svg class="icon"><use href="#i-alert"></use></svg>
+                <span>实验室应按主要危险源和存量评价风险，报二级单位审核并建立台账。本页仅为已收录制度的速查视图。</span>
+              </div>
+            </div>
+            <div class="risk-result" id="riskResult"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-emergency">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Emergency Cards</div>
+              <h1 class="page-title">实验室应急速查卡</h1>
+              <p class="page-subtitle">先控制危险源、保护自身并报警，再按现场预案处置。不要冒险尝试未知化学品的处置方法。</p>
+            </div>
+          </div>
+          <div class="emergency-banner">
+            <div class="emergency-banner-left">
+              <div class="emergency-banner-icon"><svg class="icon"><use href="#i-siren"></use></svg></div>
+              <div>
+                <h2>人身危险优先：撤离、报警、清点</h2>
+                <p>火灾 / 爆炸拨打 119 · 人员重伤拨打 120 · 同步报告实验室负责人和学校相关部门</p>
+              </div>
+            </div>
+            <a class="emergency-call" href="tel:84022829"><svg class="icon"><use href="#i-phone"></use></svg>国资处 84022829</a>
+          </div>
+          <div class="emergency-grid" id="emergencyCards"></div>
+          <div class="emergency-detail" id="emergencyDetail"></div>
+        </section>
+
+        <section class="view" id="view-quiz">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Safety Challenge</div>
+              <h1 class="page-title">实验室安全测评</h1>
+              <p class="page-subtitle">随机抽取 10 道题，每题即时显示解析。练习成绩不等同于学校正式准入考试。</p>
+            </div>
+          </div>
+          <div class="quiz-layout">
+            <div class="quiz-main">
+              <div class="quiz-intro" id="quizIntro">
+                <div class="quiz-icon"><svg class="icon"><use href="#i-quiz"></use></svg></div>
+                <h2>测一测，你是否真正掌握了实验室安全？</h2>
+                <p>从学校制度、危化品、危废、气瓶、消防与应急知识中随机抽取 10 道题。</p>
+                <div class="quiz-meta">
+                  <span>10 道随机题</span>
+                  <span>即时解析</span>
+                  <span>约 4 分钟</span>
+                </div>
+                <button class="btn btn-primary" type="button" id="startQuiz">开始测评 <svg class="icon"><use href="#i-arrow"></use></svg></button>
+              </div>
+              <div class="quiz-area" id="quizArea">
+                <div class="quiz-progress-head">
+                  <span>安全知识挑战</span>
+                  <b id="quizProgressText">1 / 10</b>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="quizProgressFill"></div></div>
+                <div class="question-number" id="questionNumber">QUESTION 01</div>
+                <h2 class="question-title" id="questionTitle"></h2>
+                <div class="option-list" id="optionList"></div>
+                <div class="quiz-feedback" id="quizFeedback">
+                  <strong id="feedbackTitle"></strong>
+                  <p id="feedbackText"></p>
+                </div>
+                <div class="quiz-next-row">
+                  <button class="btn btn-primary" type="button" id="nextQuestion" disabled>下一题 <svg class="icon"><use href="#i-arrow"></use></svg></button>
+                </div>
+              </div>
+              <div class="quiz-result" id="quizResult">
+                <div class="score-ring" id="scoreRing"><div class="score-content"><b id="scoreNumber">0</b><span>分</span></div></div>
+                <h2 id="quizResultTitle">测评完成</h2>
+                <p id="quizResultText"></p>
+                <div class="review-list" id="reviewList"></div>
+                <button class="btn btn-primary" type="button" id="restartQuiz"><svg class="icon"><use href="#i-refresh"></use></svg>再测一次</button>
+              </div>
+            </div>
+            <aside class="quiz-aside">
+              <div class="best-score">
+                <span>本地最佳成绩</span>
+                <b id="bestScore">—</b>
+                <p id="bestScoreText">完成一次测评后记录</p>
+              </div>
+              <div class="quiz-tip">
+                <h3><svg class="icon" style="display:inline-block;vertical-align:-3px;width:14px;height:14px;color:var(--green)"><use href="#i-target"></use></svg> 练习重点</h3>
+                <p>重点关注准入链路、分级学时、废液 75% 口径、气瓶固定与关阀、加热设备值守，以及火灾和触电的首要处置。</p>
+              </div>
+              <div class="quiz-tip">
+                <h3>回答不会的就问助手</h3>
+                <p>测评结束后，可把错题关键词发到“智能问答”，查看对应制度依据和完整操作要求。</p>
+                <button class="btn btn-sm" type="button" data-view-target="assistant" style="margin-top:10px">打开智能问答</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-sources">
+          <div class="page-header">
+            <div>
+              <div class="eyebrow">Source Library</div>
+              <h1 class="page-title">资料来源与使用说明</h1>
+              <p class="page-subtitle">校内制度与通用急救资料分层展示；PubChem 化学品信息在用户提问时按需联网核验。</p>
+            </div>
+          </div>
+          <div class="source-summary">
+            <div class="source-note">
+              <svg class="icon"><use href="#i-check"></use></svg>
+              <div>
+                <h3>优先级与冲突处理</h3>
+                <p>学校正式制度高于学院通知与工作报道；同级资料优先采用最新版本。紧急操作同时结合现场预案、SDS 和指导教师意见。</p>
+              </div>
+            </div>
+            <div class="source-note warn">
+              <svg class="icon"><use href="#i-alert"></use></svg>
+              <div>
+                <h3>已发现的口径差异</h3>
+                <p>2026 危废包装指导规定废液不超过容器 75%；分级分类办法概括为“大桶不超过 2/3”。建议按当年专项通知及更严格标准执行。</p>
+              </div>
+            </div>
+            <div class="source-note">
+              <svg class="icon"><use href="#i-globe"></use></svg>
+              <div>
+                <h3>联网补充与资料缺口</h3>
+                <p>检测到化学品名称时自动查询 PubChem 的分子信息和 GHS 危害提示；低置信度问题会生成校内、国家卫健委和 CDC 的定向检索入口。</p>
+              </div>
+            </div>
+          </div>
+          <div class="source-table-wrap">
+            <table class="source-table">
+              <thead>
+                <tr>
+                  <th>编号</th>
+                  <th>资料名称</th>
+                  <th>日期</th>
+                  <th>类别</th>
+                  <th>原文</th>
+                </tr>
+              </thead>
+              <tbody id="sourceTableBody"></tbody>
+            </table>
+          </div>
+          <div class="source-footer">本页面为学习型知识库演示，不代表学校正式发布平台。制度更新或与原文冲突时，以青岛科技大学最新正式文件为准。</div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="knowledgeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="category-label" id="modalCategory"></span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="modal-close" type="button" id="modalClose" aria-label="关闭"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><svg class="icon" style="width:15px;height:15px"><use href="#i-check"></use></svg><span id="toastText"></span></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
