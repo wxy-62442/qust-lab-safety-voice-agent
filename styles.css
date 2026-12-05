@@ -4436,3 +4436,339 @@ svg {
     max-width: 97%;
   }
 }
+
+/* Readable type scale */
+body {
+  font-size: 15px;
+}
+
+.brand-copy strong {
+  font-size: 16px;
+}
+
+.brand-copy span,
+.side-label,
+.side-footer {
+  font-size: 11px;
+}
+
+.nav-item span {
+  font-size: 14px;
+}
+
+.nav-badge {
+  font-size: 10px;
+}
+
+.side-help-top,
+.side-help p {
+  font-size: 11px;
+}
+
+.side-help strong {
+  font-size: 16px;
+}
+
+.crumb {
+  font-size: 13px;
+}
+
+.topbar-chip {
+  font-size: 12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+}
+
+.page-subtitle,
+.section-head p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.text-link,
+.btn-sm {
+  font-size: 12px;
+}
+
+.hero-kicker,
+.hero-hints {
+  font-size: 11px;
+}
+
+.hero-copy {
+  font-size: 14px;
+}
+
+.ask-bar input,
+.search-box input,
+.voice-input-row input,
+.composer-box textarea {
+  font-size: 15px;
+}
+
+.radar-point {
+  font-size: 10px;
+}
+
+.stat-card span {
+  font-size: 12px;
+}
+
+.panel-head p,
+.checklist-top p,
+.notice-card p {
+  font-size: 11px;
+}
+
+.faq-tag,
+.category-label,
+.hot-label,
+.tiny-tag {
+  font-size: 10px;
+}
+
+.faq-card h4 {
+  font-size: 15px;
+}
+
+.faq-card p,
+.notice-card h4 {
+  font-size: 12px;
+}
+
+.topic-chip span:nth-child(2) {
+  font-size: 12px;
+}
+
+.topic-chip b {
+  font-size: 11px;
+}
+
+.check-item-text {
+  font-size: 13px;
+}
+
+.check-item-text small {
+  font-size: 11px;
+}
+
+.emergency-mini-head {
+  font-size: 12px;
+}
+
+.emergency-mini p,
+.emergency-number span {
+  font-size: 11px;
+}
+
+.notice-label {
+  font-size: 11px;
+}
+
+.voice-header-status,
+.voice-kicker {
+  font-size: 12px;
+}
+
+.voice-copy > p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.voice-control {
+  min-height: 34px;
+  font-size: 11px;
+}
+
+.voice-lang {
+  font-size: 10px;
+}
+
+.voice-question-label,
+.voice-suggestion {
+  font-size: 11px;
+}
+
+.voice-transcript-head h3 {
+  font-size: 15px;
+}
+
+.voice-transcript-head p,
+.voice-speak-btn {
+  font-size: 10px;
+}
+
+.voice-message-bubble {
+  font-size: 13px;
+}
+
+.voice-intent-badge,
+.intent-confidence {
+  font-size: 10px;
+}
+
+.evidence-layer,
+.answer-note {
+  font-size: 11px;
+}
+
+.aside-overline {
+  font-size: 9px;
+}
+
+.intent-card h3,
+.gap-card h3,
+.research-card h3,
+.voice-capabilities h3 {
+  font-size: 14px;
+}
+
+.intent-empty p,
+.intent-secondary,
+.research-empty,
+.research-link,
+.gap-entry p,
+.gap-entry a,
+.capability-item p {
+  font-size: 11px;
+}
+
+.intent-primary b {
+  font-size: 13px;
+}
+
+.intent-primary span,
+.intent-signal {
+  font-size: 10px;
+}
+
+.research-loading,
+.research-verified,
+.research-property {
+  font-size: 11px;
+}
+
+.research-hazard {
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.gap-card-head p,
+.gap-count {
+  font-size: 10px;
+}
+
+.capability-item > span {
+  font-size: 10px;
+}
+
+.capability-item b {
+  font-size: 11px;
+}
+
+.agent-profile strong {
+  font-size: 14px;
+}
+
+.agent-profile span,
+.message-time,
+.composer-tip {
+  font-size: 10px;
+}
+
+.message-bubble,
+.answer-lead,
+.answer-list,
+.answer-sources,
+.answer-action {
+  font-size: 13px;
+}
+
+.knowledge-card h3 {
+  font-size: 16px;
+}
+
+.knowledge-card p {
+  font-size: 12px;
+  -webkit-line-clamp: 4;
+}
+
+.filter-btn,
+.result-count {
+  font-size: 12px;
+}
+
+.risk-form > p,
+.field label,
+.risk-disclaimer,
+.risk-hero p,
+.risk-detail h3,
+.freq-row span,
+.freq-row b,
+.extra-list li {
+  font-size: 11px;
+}
+
+.emergency-card p,
+.emergency-level,
+.detail-source,
+.emergency-detail-head p,
+.step-item p,
+.dont-card h3,
+.dont-card li {
+  font-size: 11px;
+}
+
+.quiz-intro p,
+.quiz-meta span,
+.quiz-progress-head,
+.option-btn,
+.quiz-feedback p,
+.review-item b,
+.review-item span,
+.quiz-tip p {
+  font-size: 12px;
+}
+
+.source-note p,
+.source-table td,
+.source-table .source-id,
+.source-table .source-type,
+.source-open,
+.source-footer {
+  font-size: 11px;
+}
+
+.source-table .source-title {
+  font-size: 12px;
+}
+
+.modal-summary,
+.detail-list li,
+.modal-source-link {
+  font-size: 13px;
+}
+
+@media (max-width: 680px) {
+  body {
+    font-size: 15px;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+  }
+
+  .voice-copy > p {
+    font-size: 14px;
+  }
+
+  .voice-message-bubble {
+    font-size: 13px;
+  }
+
+  .filter-btn {
+    font-size: 11px;
+  }
+}
