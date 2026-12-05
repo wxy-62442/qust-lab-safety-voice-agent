@@ -24,7 +24,7 @@ const CATEGORIES = [
 const SOURCES = [
   { id: "KB-001", title: "青岛科技大学实验室安全分级分类管理办法（青科大字〔2024〕62号）", date: "2024-07-20", type: "学校制度", category: "分级管理", url: "https://sbc.qust.edu.cn/info/1008/8997.htm" },
   { id: "KB-002", title: "高等学校实验室安全检查项目表（2026年）", date: "2026", type: "上级依据·校内发布", category: "检查考评", url: "https://sbc.qust.edu.cn/info/1008/9777.htm" },
-  { id: "KB-003", title: "高等学校实验室安全检查项目表（2025年）", date: "2025-04-01", type: "上级依据·旧版", category: "检查考评", url: "https://sbc.qust.edu.cn/info/1008/8985.htm" },
+  { id: "KB-003", title: "高等学校实验室安全检查项目表（2025年）", date: "2025-04-01", type: "上级依据·旧版", category: "检查考评", url: "https://sbc.qust.edu.cn/info/1067/8588.htm" },
   { id: "KB-004", title: "2026年度实验室安全准入工作通知", date: "2026-09-04", type: "学校通知", category: "准入考试", url: "https://sbc.qust.edu.cn/info/1008/9750.htm" },
   { id: "KB-005", title: "实验室管理系统操作手册：安全学习与考试", date: "2026", type: "操作指南", category: "准入考试", url: "https://sbc.qust.edu.cn/info/1008/9750.htm" },
   { id: "KB-006", title: "青岛科技大学实验室专项安全教育记录本（模板）", date: "2026", type: "表单模板", category: "准入考试", url: "https://sbc.qust.edu.cn/info/1008/9750.htm" },
