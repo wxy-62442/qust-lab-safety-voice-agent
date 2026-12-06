@@ -4437,6 +4437,191 @@ svg {
   }
 }
 
+/* Final type bump */
+body {
+  font-size: 16px;
+}
+
+.nav-item span {
+  font-size: 15px;
+}
+
+.page-subtitle,
+.section-head p {
+  font-size: 15px;
+}
+
+.hero-copy {
+  font-size: 15px;
+}
+
+.voice-copy > p {
+  font-size: 16px;
+}
+
+.voice-message-bubble,
+.message-bubble,
+.answer-lead,
+.answer-list,
+.answer-sources,
+.answer-action,
+.evidence-layer,
+.answer-note {
+  font-size: 14px;
+}
+
+.check-item-text {
+  font-size: 14px;
+}
+
+.knowledge-card h3 {
+  font-size: 17px;
+}
+
+.knowledge-card p {
+  font-size: 13px;
+}
+
+.intent-empty p,
+.intent-secondary,
+.research-empty,
+.research-link,
+.gap-entry p,
+.gap-entry a,
+.capability-item p,
+.research-hazard,
+.research-property,
+.research-loading,
+.research-verified {
+  font-size: 12px;
+}
+
+.source-note p,
+.source-table td,
+.source-table .source-type,
+.source-open,
+.source-footer {
+  font-size: 12px;
+}
+
+.source-table .source-title {
+  font-size: 13px;
+}
+
+.modal-summary,
+.detail-list li,
+.modal-source-link {
+  font-size: 14px;
+}
+
+@media (max-width: 680px) {
+  body {
+    font-size: 16px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+  }
+
+  .voice-message-bubble {
+    font-size: 14px;
+  }
+}
+
+/* Second readability pass */
+body {
+  font-size: 16px;
+}
+
+.nav-item span {
+  font-size: 15px;
+}
+
+.page-subtitle,
+.section-head p {
+  font-size: 15px;
+}
+
+.hero-copy {
+  font-size: 15px;
+}
+
+.voice-copy > p {
+  font-size: 16px;
+}
+
+.voice-message-bubble,
+.message-bubble,
+.answer-lead,
+.answer-list,
+.answer-sources,
+.answer-action,
+.evidence-layer,
+.answer-note {
+  font-size: 14px;
+}
+
+.check-item-text {
+  font-size: 14px;
+}
+
+.knowledge-card h3 {
+  font-size: 17px;
+}
+
+.knowledge-card p {
+  font-size: 13px;
+}
+
+.intent-empty p,
+.intent-secondary,
+.research-empty,
+.research-link,
+.gap-entry p,
+.gap-entry a,
+.capability-item p {
+  font-size: 12px;
+}
+
+.research-hazard,
+.research-property,
+.research-loading,
+.research-verified {
+  font-size: 12px;
+}
+
+.source-note p,
+.source-table td,
+.source-table .source-type,
+.source-open,
+.source-footer {
+  font-size: 12px;
+}
+
+.source-table .source-title {
+  font-size: 13px;
+}
+
+.modal-summary,
+.detail-list li,
+.modal-source-link {
+  font-size: 14px;
+}
+
+@media (max-width: 680px) {
+  body {
+    font-size: 16px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+  }
+
+  .voice-message-bubble {
+    font-size: 14px;
+  }
+}
+
 /* Readable type scale */
 body {
   font-size: 15px;
@@ -4770,5 +4955,96 @@ body {
 
   .filter-btn {
     font-size: 11px;
+  }
+}
+
+/* Final readability overrides */
+body {
+  font-size: 16px;
+}
+
+.nav-item span {
+  font-size: 15px;
+}
+
+.page-subtitle,
+.section-head p {
+  font-size: 15px;
+}
+
+.hero-copy {
+  font-size: 15px;
+}
+
+.voice-copy > p {
+  font-size: 16px;
+}
+
+.voice-message-bubble,
+.message-bubble,
+.answer-lead,
+.answer-list,
+.answer-sources,
+.answer-action,
+.evidence-layer,
+.answer-note {
+  font-size: 14px;
+}
+
+.check-item-text {
+  font-size: 14px;
+}
+
+.knowledge-card h3 {
+  font-size: 17px;
+}
+
+.knowledge-card p {
+  font-size: 13px;
+}
+
+.intent-empty p,
+.intent-secondary,
+.research-empty,
+.research-link,
+.gap-entry p,
+.gap-entry a,
+.capability-item p,
+.research-hazard,
+.research-property,
+.research-loading,
+.research-verified {
+  font-size: 12px;
+}
+
+.source-note p,
+.source-table td,
+.source-table .source-type,
+.source-open,
+.source-footer {
+  font-size: 12px;
+}
+
+.source-table .source-title {
+  font-size: 13px;
+}
+
+.modal-summary,
+.detail-list li,
+.modal-source-link {
+  font-size: 14px;
+}
+
+@media (max-width: 680px) {
+  body {
+    font-size: 16px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+  }
+
+  .voice-message-bubble {
+    font-size: 14px;
   }
 }
